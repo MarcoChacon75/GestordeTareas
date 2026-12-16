@@ -1,0 +1,41 @@
+{% extends "tareas/base.html" %}
+
+{% block contenido %}
+
+<h2>Mis tareas</h2>
+
+<a href="{% url 'tareas:crear' %}">
+    Crear nueva tarea
+</a>
+
+<hr>
+
+{% for tarea in tareas %}
+
+    <h3>{{ tarea.titulo }}</h3>
+
+    <p>{{ tarea.descripcion }}</p>
+
+    {% if tarea.completada %}
+        <p>Estado: Completada</p>
+    {% else %}
+        <p>Estado: Pendiente</p>
+    {% endif %}
+
+    <a href="{% url 'tareas:editar' tarea.id %}">
+    Editar
+    </a>
+
+    <a href="{% url 'tareas:eliminar' tarea.id %}">
+    Eliminar
+    </a>
+
+    <hr>
+
+{% empty %}
+
+    <p>No hay tareas registradas.</p>
+
+{% endfor %}
+
+{% endblock %}

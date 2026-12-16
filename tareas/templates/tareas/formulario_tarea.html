@@ -1,0 +1,23 @@
+{% extends "tareas/base.html" %}
+
+{% block contenido %}
+
+<h2>Nueva tarea</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Guardar tarea
+    </button>
+
+</form>
+
+<a href="{% url 'tareas:lista' %}">
+    Cancelar
+</a>
+
+{% endblock %}
